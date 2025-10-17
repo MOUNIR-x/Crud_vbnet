@@ -118,6 +118,9 @@
     </None>
     <None Include="App.config" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Fond De Carte De Visite Géométrique Bleu, Power Point, Carte De Visite, Géométrique Image de Fond Pour le Téléchargement Gratuit - Pngtree.jpeg" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

@@ -1,12 +1,13 @@
 ﻿Imports System.Collections
+Imports System.Drawing
 
 Public Class Form1
 
-    ' Liste principale contenant les personnes
+    ' Liste principale
     Private personnes As New ArrayList()
-    Private indexEdition As Integer = -1 ' Pour suivre la ligne en cours de modification
+    Private indexEdition As Integer = -1
 
-    ' Classe représentant une personne
+    ' Classe Personne
     Private Class Personne
         Public Property Nom As String
         Public Property Prenom As String
@@ -23,9 +24,43 @@ Public Class Form1
         End Sub
     End Class
 
-    ' Chargement du formulaire
+    ' --- Chargement du formulaire ---
     Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        ' Configuration des colonnes du DataGridView
+        ' Style du formulaire
+        Me.BackColor = Color.White
+        Me.Text = "Gestion des personnes"
+        Me.Font = New Font("Segoe UI", 10)
+        Me.FormBorderStyle = FormBorderStyle.FixedDialog
+        Me.StartPosition = FormStartPosition.CenterScreen
+
+        ' Labels stylés
+        Dim labels As Label() = {lblNom, lblPrenom, lblSexe, lblTel, lblEmail}
+        For Each lbl As Label In labels
+            lbl.ForeColor = Color.FromArgb(13, 71, 161)
+            lbl.Font = New Font("Segoe UI", 10, FontStyle.Bold)
+        Next
+
+        ' TextBoxes et ComboBox stylés
+        Dim inputs As Control() = {txtNom, txtPrenom, txtTel, txtEmail, cmbSexe}
+        For Each ctl As Control In inputs
+            ctl.BackColor = Color.White
+            ctl.ForeColor = Color.Black
+            ctl.Font = New Font("Segoe UI", 10)
+            ctl.Margin = New Padding(5)
+            If TypeOf ctl Is TextBox Then CType(ctl, TextBox).BorderStyle = BorderStyle.FixedSingle
+            If TypeOf ctl Is ComboBox Then CType(ctl, ComboBox).FlatStyle = FlatStyle.Flat
+        Next
+
+        ' Bouton Ajouter stylé
+        btnAjouter.BackColor = Color.FromArgb(30, 144, 255)
+        btnAjouter.ForeColor = Color.White
+        btnAjouter.FlatStyle = FlatStyle.Flat
+        btnAjouter.FlatAppearance.BorderSize = 0
+        btnAjouter.Font = New Font("Segoe UI", 10, FontStyle.Bold)
+        btnAjouter.Height = 40
+        btnAjouter.Width = 120
+
+        ' --- Configuration DataGridView ---
         DataGridView1.ColumnCount = 5
         DataGridView1.Columns(0).Name = "Nom"
         DataGridView1.Columns(1).Name = "Prénom"
@@ -33,45 +68,65 @@ Public Class Form1
         DataGridView1.Columns(3).Name = "Téléphone"
         DataGridView1.Columns(4).Name = "Email"
 
-        ' Ajout des boutons Éditer et Supprimer
+        ' Bouton Éditer
         Dim colEdit As New DataGridViewButtonColumn()
-        colEdit.HeaderText = "Éditer"
+        colEdit.HeaderText = "Edit"
         colEdit.Text = "✏"
         colEdit.UseColumnTextForButtonValue = True
+        colEdit.FlatStyle = FlatStyle.Flat
+        colEdit.DefaultCellStyle.BackColor = Color.FromArgb(255, 152, 0) ' Orange
+        colEdit.DefaultCellStyle.ForeColor = Color.White
         DataGridView1.Columns.Add(colEdit)
 
+        ' Bouton Supprimer
         Dim colDelete As New DataGridViewButtonColumn()
-        colDelete.HeaderText = "Supprimer"
+        colDelete.HeaderText = "Delete"
         colDelete.Text = "🗑"
         colDelete.UseColumnTextForButtonValue = True
+        colDelete.FlatStyle = FlatStyle.Flat
+        colDelete.DefaultCellStyle.BackColor = Color.FromArgb(244, 67, 54) ' Rouge
+        colDelete.DefaultCellStyle.ForeColor = Color.White
         DataGridView1.Columns.Add(colDelete)
 
-        ' Configuration du ComboBox
+        ' Style général du DataGridView
+        With DataGridView1
+            .EnableHeadersVisualStyles = False
+            .ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(30, 144, 255)
+            .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
+            .ColumnHeadersDefaultCellStyle.Font = New Font("Segoe UI", 10, FontStyle.Bold)
+            .ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+            .DefaultCellStyle.Font = New Font("Segoe UI", 10)
+            .DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+            .AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(230, 240, 255)
+            .RowsDefaultCellStyle.BackColor = Color.White
+            .GridColor = Color.LightGray
+            .RowTemplate.Height = 35
+            .AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
+            .AllowUserToAddRows = False
+        End With
+
+        ' ComboBox Sexe
         cmbSexe.Items.Add("Homme")
         cmbSexe.Items.Add("Femme")
     End Sub
 
-    ' Bouton Ajouter ou Modifier
+    ' --- Ajouter ou modifier une personne ---
     Private Sub btnAjouter_Click(sender As Object, e As EventArgs) Handles btnAjouter.Click
-        ' Validation des champs
         If txtNom.Text.Trim() = "" Or txtPrenom.Text.Trim() = "" Or cmbSexe.Text = "" Or txtTel.Text.Trim() = "" Or txtEmail.Text.Trim() = "" Then
             MessageBox.Show("Veuillez remplir tous les champs.", "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Warning)
             Return
         End If
 
-        ' Vérification simple du numéro
         If Not IsNumeric(txtTel.Text) Then
             MessageBox.Show("Le numéro de téléphone doit être numérique.", "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error)
             Return
         End If
 
-        ' Vérification de l’email
         If Not txtEmail.Text.Contains("@") OrElse Not txtEmail.Text.Contains(".") Then
             MessageBox.Show("Veuillez saisir une adresse email valide.", "Erreur", MessageBoxButtons.OK, MessageBoxIcon.Error)
             Return
         End If
 
-        ' Mode édition
         If indexEdition >= 0 Then
             Dim p As Personne = CType(personnes(indexEdition), Personne)
             p.Nom = txtNom.Text
@@ -83,23 +138,14 @@ Public Class Form1
             indexEdition = -1
             btnAjouter.Text = "Ajouter"
         Else
-            ' Création et ajout d’une nouvelle personne
-            Dim p As New Personne(txtNom.Text, txtPrenom.Text, cmbSexe.Text, txtTel.Text, txtEmail.Text)
-            personnes.Add(p)
+            personnes.Add(New Personne(txtNom.Text, txtPrenom.Text, cmbSexe.Text, txtTel.Text, txtEmail.Text))
         End If
 
-        ' Rafraîchir le tableau
         RafraichirTableau()
-
-        ' Réinitialiser les champs
-        txtNom.Clear()
-        txtPrenom.Clear()
-        txtTel.Clear()
-        txtEmail.Clear()
-        cmbSexe.SelectedIndex = -1
+        ResetForm()
     End Sub
 
-    ' Mise à jour de l'affichage du DataGridView
+    ' --- Rafraîchir DataGridView ---
     Private Sub RafraichirTableau()
         DataGridView1.Rows.Clear()
         For Each p As Personne In personnes
@@ -107,11 +153,20 @@ Public Class Form1
         Next
     End Sub
 
-    ' Clic sur une cellule du DataGridView
+    ' --- Réinitialiser le formulaire ---
+    Private Sub ResetForm()
+        txtNom.Clear()
+        txtPrenom.Clear()
+        txtTel.Clear()
+        txtEmail.Clear()
+        cmbSexe.SelectedIndex = -1
+    End Sub
+
+    ' --- Gestion des boutons Éditer et Supprimer ---
     Private Sub DataGridView1_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles DataGridView1.CellContentClick
         If e.RowIndex < 0 OrElse e.RowIndex >= personnes.Count Then Exit Sub
 
-        ' Bouton Éditer
+        ' Éditer
         If e.ColumnIndex = 5 Then
             Dim p As Personne = CType(personnes(e.RowIndex), Personne)
             txtNom.Text = p.Nom
@@ -123,7 +178,7 @@ Public Class Form1
             btnAjouter.Text = "Modifier"
         End If
 
-        ' Bouton Supprimer
+        ' Supprimer
         If e.ColumnIndex = 6 Then
             Dim result = MessageBox.Show("Voulez-vous vraiment supprimer cette ligne ?", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
             If result = DialogResult.Yes Then
@@ -133,4 +188,7 @@ Public Class Form1
         End If
     End Sub
 
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        Me.Close()
+    End Sub
 End Class

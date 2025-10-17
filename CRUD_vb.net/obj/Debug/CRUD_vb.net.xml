@@ -22,5 +22,10 @@ CRUD_vb.net
   resource lookups using this strongly typed resource class.
 </summary>
 </member>
+<member name="P:CRUD_vb.net.My.Resources.Resources.Fond_De_Carte_De_Visite_Géométrique_Bleu__Power_Point__Carte_De_Visite__Géométrique_Image_de_Fond_Pour_le_Téléchargement_Gratuit___Pngtree">
+<summary>
+  Looks up a localized resource of type System.Drawing.Bitmap.
+</summary>
+</member>
 </members>
 </doc>
