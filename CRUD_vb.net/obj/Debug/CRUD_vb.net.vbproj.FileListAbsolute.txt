@@ -1,0 +1,11 @@
+c:\users\asus\documents\visual studio 2015\Projects\CRUD_vb.net\CRUD_vb.net\bin\Debug\CRUD_vb.net.exe.config
+C:\Users\ASUS\Documents\Visual Studio 2015\Projects\CRUD_vb.net\CRUD_vb.net\bin\Debug\CRUD_vb.net.exe
+C:\Users\ASUS\Documents\Visual Studio 2015\Projects\CRUD_vb.net\CRUD_vb.net\bin\Debug\CRUD_vb.net.pdb
+C:\Users\ASUS\Documents\Visual Studio 2015\Projects\CRUD_vb.net\CRUD_vb.net\bin\Debug\CRUD_vb.net.xml
+C:\Users\ASUS\Documents\Visual Studio 2015\Projects\CRUD_vb.net\CRUD_vb.net\obj\Debug\CRUD_vb.net.vbprojResolveAssemblyReference.cache
+C:\Users\ASUS\Documents\Visual Studio 2015\Projects\CRUD_vb.net\CRUD_vb.net\obj\Debug\CRUD_vb.net.Form1.resources
+C:\Users\ASUS\Documents\Visual Studio 2015\Projects\CRUD_vb.net\CRUD_vb.net\obj\Debug\CRUD_vb.net.Resources.resources
+C:\Users\ASUS\Documents\Visual Studio 2015\Projects\CRUD_vb.net\CRUD_vb.net\obj\Debug\CRUD_vb.net.vbproj.GenerateResource.Cache
+C:\Users\ASUS\Documents\Visual Studio 2015\Projects\CRUD_vb.net\CRUD_vb.net\obj\Debug\CRUD_vb.net.exe
+C:\Users\ASUS\Documents\Visual Studio 2015\Projects\CRUD_vb.net\CRUD_vb.net\obj\Debug\CRUD_vb.net.xml
+C:\Users\ASUS\Documents\Visual Studio 2015\Projects\CRUD_vb.net\CRUD_vb.net\obj\Debug\CRUD_vb.net.pdb
